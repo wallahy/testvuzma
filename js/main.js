@@ -176,6 +176,7 @@ function renderPaid(){
 addEventListener("hashchange",renderPaid);renderPaid();
 
 document.querySelectorAll('[data-link="paid"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();buym.classList.add("on");buym.setAttribute("aria-hidden","false")}));
+document.querySelectorAll("[data-prod]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const n=document.getElementById("coItemName");if(n)n.textContent=a.dataset.prod+" | Lifetime";buym.classList.add("on");buym.setAttribute("aria-hidden","false")}));
 document.getElementById("buyx").onclick=buyClose;
 buym.addEventListener("click",e=>{if(e.target===buym)buyClose()});
 
@@ -274,14 +275,14 @@ if(dct)dcLoad(dct);
 DCBTN.onclick=e=>{e.preventDefault();location.href=`https://discord.com/oauth2/authorize?client_id=${DCCLIENT}&response_type=token&redirect_uri=${encodeURIComponent(location.href.split("#")[0])}&scope=identify`};
 document.getElementById("yr").textContent=new Date().getFullYear();
 
-const W=[["Many Steam games","One community building clients for a growing list of free and paid Steam games."],["Free to start","Grab a free client and be up and running in minutes. No account walls."],["Paid for more","Premium clients with extended feature sets for players who want everything."],["Made by players","Built by a community that plays the same games you do."],["Updates on Discord","New games and new builds are announced as soon as they are ready."],["Help when you need it","Ask questions, share feedback and get support from the community and team."]];
+const W=[["Instant delivery","Your key and download land the moment your payment confirms – no waiting on a human."],["Undetected builds","Every product is maintained and pushed as soon as a new detection wave or game patch lands."],["One library","Everything you buy – keys, downloads and guides – lives in one account in one place."],["Made by players","Built by a community that plays the same games you do."],["Updates on Discord","New games and new builds are announced as soon as they are ready."],["Help when you need it","Ask questions, share feedback and get support from the community and team."]];
 document.getElementById("cards").innerHTML=W.map((f,i)=>`<div class="card rv" style="--i:${i%3}"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p></div>`).join("");
 
 /* FAQ */
 const Q=[["What is Vyron Client?","Vyron is a large community server that makes clients for free and paid Steam games. Everything is available in one place, with updates posted on Discord."],
-["Which games are supported?","New games are added regularly. Join the Discord to see which games are supported and what is coming next."],
-["What is the difference between Free and Paid?","Free clients cover the core features at no cost. Paid clients add extended feature sets, faster updates and priority support."],
-["How do I get a paid client?","Press Get Paid in the Plans section. You will be taken to the store to complete your purchase and receive your download."],
+["Which games are supported?","Rob Run Internal and Bloodstrike Internal are live now, plus our HWID Spoofer. New games are added regularly – join the Discord to see what is coming next."],
+["How do I buy a product?","Hit Buy now on any product card. Pick your payment method, send the payment, then post your screenshot in the payment-proof channel on Discord to get your roles and download."],
+["How do I get a paid client?","Press Buy now on a product card. Complete checkout, then claim your roles on Discord – support will hand over your download right away."],
 ["Where do I get help and updates?","Join the Discord. Support, announcements and new releases are posted there first."],
 ["What are the system requirements?","A Windows PC that can run the game you want to use, installed through Steam."]];
 const fq=document.getElementById("faqs");
