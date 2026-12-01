@@ -29,7 +29,7 @@ const BRAND_ICONS='<span class="br2"><i class="bv">VISA</i><i class="bm"><i></i>
 const COIN_ICONS='<span class="cn2"><img src="assets/coins/btc.png" alt="BTC"><img src="assets/coins/eth.png" alt="ETH"><img src="assets/coins/ltc.png" alt="LTC"><span class="cn2g usdt">₮</span><img src="assets/coins/sol.png" alt="SOL"><span class="cn2g doge">Ð</span><span class="cn2g bnb">B</span><span class="cn2m">+7</span></span>';
 const IC_CARD='<span class="kic big blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M6 14.5h5"/></svg></span>';
 const IC_PP='<span class="kic big"><img class="payimg" src="assets/paypal.png" alt="PayPal"></span>';
-const IC_CR='<span class="kic big orange"><img class="payimg" src="assets/coins/btc.png" alt=""></span>';
+const IC_CR='<span class="kic big orange"><svg viewBox="0 0 24 24"><path d="M9.4 3.4v17.2M13.4 3.4v17.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 5.5h5.6a2.9 2.9 0 0 1 0 5.8H7.5V5.5zM7.5 11.3h6.4a3 3 0 0 1 0 6H7.5v-6z" fill="#fff"/></svg></span>';
 const IC_CA='<span class="kic big green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M15.5 9.2c-.7-.8-1.9-1.3-3.3-1.3-2.1 0-3.7 1.4-3.7 4.1s1.6 4.1 3.7 4.1c1.4 0 2.6-.5 3.3-1.3"/></svg></span>';
 const METS=[["card","Credit/debit card",IC_CARD,BRAND_ICONS]];
 METS.push(PPV.includes("@")?["ppe","PayPal",IC_PP,""]:["pp","PayPal",IC_PP,""]);
