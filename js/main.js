@@ -23,55 +23,65 @@ const coinStack=wRows.map(c=>c[3].includes("/")?`<img class="coinic coinimg mini
 /* price + coupons */
 const BASE=(typeof PRICE!=="undefined")?PRICE:7.99;
 const CPS=(typeof COUPONS!=="undefined")?COUPONS:{};
-let total=BASE;
+let qty=1,applied=0;
+const amt=()=>+(BASE*qty*(1-applied)).toFixed(2);
 const fmt=v=>"$"+v.toFixed(2);
 
 /* checkout methods */
 const PPV=(typeof PAY!=="undefined"&&PAY.paypal)||"";
-const METS=[];
-if(typeof SELLIX!=="undefined"&&SELLIX)METS.push(["sx","Secure Checkout","card · paypal · cashapp · crypto"]);
-METS.push(PPV.includes("@")?["ppe","PayPal","send to our PayPal email"]:["pp","PayPal","check out with your PayPal balance"]);
-if(wRows.length)METS.push(["cr","Crypto",wRows.map(c=>c[2]).join(" · ")]);
-if(PAY&&PAY.card)METS.push(["card","Card","Visa · Mastercard · instant checkout"]);
-if(PAY&&PAY.cashapp)METS.push(["cashapp","Cash App","pay with your $cashtag"]);
-const ICO={pp:'<img class="payimg" src="assets/paypal.png" alt="">',ppe:'<img class="payimg" src="assets/paypal.png" alt="">',cr:`<span class="coinstack">${coinStack}</span>`,sx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12v6H6zM6 8h12v13H6z" transform="rotate(90 12 12) scale(.9)"/><path d="M9 12h6M9 15.5h4" stroke-linecap="round"/></svg>',card:PAYM[0][3],cashapp:PAYM[3][3]};
-document.getElementById("coMets").innerHTML=METS.map((m,i)=>`<label class="comet"><input type="radio" name="comet" value="${m[0]}"${i?"":" checked"}><span class="cmi"><span class="cmic">${ICO[m[0]]||""}</span><span class="cmt"><b>${m[1]}</b><small>${m[2]}</small></span></span></label>`).join("");
+const METS=[["card","Credit/debit card"]];
+METS.push(PPV.includes("@")?["ppe","PayPal"]:["pp","PayPal"]);
+if(wRows.length)METS.push(["cr","Cryptocurrency"]);
+if(PAY&&PAY.cashapp)METS.push(["cashapp","Cash App"]);
+const BRANDS='<span class="brands"><i class="bv">VISA</i><i class="bm"><i></i><i></i></i><i class="ba">AMEX</i></span>';
+const ICO={card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M6 14.5h5"/></svg>',pp:'<img class="payimg" src="assets/paypal.png" alt="PayPal">',ppe:'<img class="payimg" src="assets/paypal.png" alt="PayPal">',cr:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.3 4.6 2.1.5-.4 1.7-1.3-.3-.7 2.8 1.3.3-.4 1.7-2.1-.5-.5 2.1h1.5l-.4 1.7-1.5-.4-.6 2.4-1.7-.4.6-2.4-3.4-.9.4-1.7 1.3.3.7-2.8-1.3-.3.4-1.7 3.4.9.5-2.1 1.7.4-.5 2.1z"/></svg>',cashapp:PAYM[3][3]};
+const XTRA={card:BRANDS,cr:`<span class="coinstack">${coinStack}</span>`};
+document.getElementById("coMets").innerHTML=METS.map((m,i)=>`<label class="kmet"><input type="radio" name="comet" value="${m[0]}"${i?"":" checked"}><span class="kmi"><span class="kic">${ICO[m[0]]||""}</span><b>${m[1]}</b>${XTRA[m[0]]||""}<span class="kdot"></span></span></label>`).join("");
 /* sellix embed binds product buttons on load – keep a hidden one it can latch */
 if(typeof SELLIX!=="undefined"&&SELLIX)document.getElementById("buym").insertAdjacentHTML("beforeend",`<button type="button" id="sxbtn" data-sellix-product="${SELLIX}" hidden></button>`);
 
 const cryptoBlock=()=>wRows.length?`<button class="paybtn crybtn" type="button"><span class="coinstack">${coinStack}</span><span><b>Crypto methods</b><small>${wRows.map(c=>c[2]).join(" · ")} — straight to our wallet</small></span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="crylist open">${wRows.map(c=>`<button class="cryrow" type="button" data-c="${c[0]}" data-n="${c[1]}">${c[3].includes("/")?`<img class="coinic coinimg" src="${c[3]}" alt="">`:`<span class="coinic">${c[3]}</span>`}<span class="crynm"><b>${c[1]}${c[4]?` <span class="tracktag">${c[4]}</span>`:""}</b><small>${c[2]}</small></span><code>${CWLT[c[0]].slice(0,10)}…${CWLT[c[0]].slice(-5)}</code></button>`).join("")}<p class="cryalert"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2zm0 4.4L19.8 19H4.2L12 6.4zM11 10h2v5h-2v-5zm0 6.2h2v2h-2v-2z"/></svg><span>If you don't have ltc join our <a href="${LINKS.discord}" target="_blank" rel="noopener">discord</a> for way more methods</span></p></div><div class="crybox" id="crybox"></div>`:"";
 
-/* checkout step 1 -> step 2 */
-const coStep1=document.getElementById("coStep1"),coStep2=document.getElementById("coStep2");
-const coMail=document.getElementById("coMail"),coAgree=document.getElementById("coAgree");
+/* checkout – qty, coupons, pay */
+const coMail=document.getElementById("coMail");
+const upd=()=>{
+ document.getElementById("kQ").textContent=qty;
+ document.getElementById("kQN").textContent=qty;
+ document.getElementById("kSub").textContent=fmt(BASE*qty);
+ document.getElementById("kItemTotal").textContent=fmt(BASE*qty);
+ document.getElementById("coTT").textContent=fmt(amt());
+ document.getElementById("kPayAmt").textContent=fmt(amt());
+ if(applied)document.getElementById("coDiscV").textContent="-"+fmt(+(BASE*qty*applied).toFixed(2));
+};
+document.getElementById("kQm").onclick=()=>{if(qty>1){qty--;upd()}};
+document.getElementById("kQp").onclick=()=>{if(qty<9){qty++;upd()}};
 document.getElementById("coHave").onclick=()=>{document.getElementById("coDc").classList.toggle("open");document.getElementById("coCode").focus()};
 document.getElementById("coApply").onclick=()=>{
  const c=document.getElementById("coCode").value.trim().toLowerCase(),msg=document.getElementById("coMsg");
  if(!c)return;
  if(CPS[c]){
-  total=+(BASE*(1-CPS[c])).toFixed(2);
+  applied=CPS[c];
   document.getElementById("coDisc").classList.add("on");
   document.getElementById("coCodeN").textContent=c.toUpperCase();
-  document.getElementById("coDiscV").textContent="-"+fmt(BASE-total);
-  document.getElementById("coTotal").textContent=fmt(total);
-  document.getElementById("coTT").textContent=fmt(total);
+  upd();
   msg.hidden=false;msg.className="codemsg ok";msg.textContent=`Code applied – ${CPS[c]*100}% off.`;
  }else{msg.hidden=false;msg.className="codemsg";msg.textContent="That code isn't valid.";}
 };
 document.getElementById("coGo").onclick=()=>{
  if(!/\S+@\S+\.\S+/.test(coMail.value)){coMail.classList.add("err");coMail.focus();return}
  coMail.classList.remove("err");
- if(!coAgree.checked){coAgree.closest(".coagree").classList.add("err");return}
- coAgree.closest(".coagree").classList.remove("err");
  const m=(document.querySelector('input[name="comet"]:checked')||{}).value||"";
- const go2=h=>{paylist.innerHTML=h;coStep1.hidden=true;coStep2.hidden=false};
- if(m==="ppe")go2(`<div class="ppbox"><small>send ${fmt(total)} to this PayPal email:</small><div class="pprow"><code>${PPV}</code><button type="button" class="crycopy" data-c="${PPV}">copy email</button><a class="crytrack" href="https://www.paypal.com/myaccount/transfer/send" target="_blank" rel="noopener">open PayPal ↗</a></div></div><p class="crynote">when you pay, send a screenshot showing you sent the money to the <b>payment-proof</b> channel on our <a href="${LINKS.discord}" target="_blank" rel="noopener">Discord</a> to get your roles.</p>`);
- else if(m==="cr")go2(cryptoBlock());
- else if(m==="sx"){const b=document.getElementById("sxbtn");if(b)b.click()}
+ const box=h=>{paylist.innerHTML=h;paylist.classList.add("show")};
+ if(m==="ppe")box(`<div class="ppbox"><small>send ${fmt(amt())} to this PayPal email:</small><div class="pprow"><code>${PPV}</code><button type="button" class="crycopy" data-c="${PPV}">copy email</button><a class="crytrack" href="https://www.paypal.com/myaccount/transfer/send" target="_blank" rel="noopener">open PayPal ↗</a></div></div><p class="crynote">when you pay, send a screenshot showing you sent the money to the <b>payment-proof</b> channel on our <a href="${LINKS.discord}" target="_blank" rel="noopener">Discord</a> to get your roles.</p>`);
+ else if(m==="cr")box(cryptoBlock());
+ else if(m==="card"){
+  if(typeof SELLIX!=="undefined"&&SELLIX){const b=document.getElementById("sxbtn");if(b)b.click()}
+  else if(PAY&&PAY.card){open(PAY.card,"_blank");showThanks()}
+  else box(`<div class="ppbox"><small>card checkout isn't live yet — use PayPal or crypto, or ask us on <a href="${LINKS.discord}" target="_blank" rel="noopener">Discord</a> for more methods.</small></div>`);
+ }
  else if(m==="pp"){open(PPV||LINKS.discord,"_blank");showThanks()}
  else if(PAY&&PAY[m]){open(PAY[m],"_blank");showThanks()}
 };
-document.getElementById("coBack").onclick=()=>{coStep2.hidden=true;coStep1.hidden=false};
 
 /* crypto interactions */
 paylist.addEventListener("click",e=>{
@@ -83,7 +93,7 @@ paylist.addEventListener("click",e=>{
  if(rw){
   const a=CWLT[rw.dataset.c],n=rw.dataset.n;
   const ex=CEXP[rw.dataset.c]||"";
-  document.getElementById("crybox").innerHTML=`<div class="cryin"><img alt="${n} address QR" src="https://api.qrserver.com/v1/create-qr-code/?size=132x132&margin=8&data=${encodeURIComponent(a)}"><div class="crya"><small>send ${fmt(total)} worth of ${n} to:</small><code>${a}</code><div class="cryacts"><button type="button" class="crycopy" data-c="${a}">copy address</button>${ex?`<a class="crytrack" href="${ex}${a}" target="_blank" rel="noopener">Track Me! ↗</a>`:""}</div></div></div><p class="crynote">when you pay, send a screenshot showing you sent the money to the <b>payment-proof</b> channel on our <a href="${LINKS.discord}" target="_blank" rel="noopener">Discord</a> to get your roles.</p>`;
+  document.getElementById("crybox").innerHTML=`<div class="cryin"><img alt="${n} address QR" src="https://api.qrserver.com/v1/create-qr-code/?size=132x132&margin=8&data=${encodeURIComponent(a)}"><div class="crya"><small>send ${fmt(amt())} worth of ${n} to:</small><code>${a}</code><div class="cryacts"><button type="button" class="crycopy" data-c="${a}">copy address</button>${ex?`<a class="crytrack" href="${ex}${a}" target="_blank" rel="noopener">Track Me! ↗</a>`:""}</div></div></div><p class="crynote">when you pay, send a screenshot showing you sent the money to the <b>payment-proof</b> channel on our <a href="${LINKS.discord}" target="_blank" rel="noopener">Discord</a> to get your roles.</p>`;
   return;
  }
  const sn=e.target.closest(".crysent");
