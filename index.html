@@ -17,7 +17,7 @@
 </head>
 <body>
 <div id="prog"></div>
-<canvas id="bg" aria-hidden="true"></canvas><div class="grain"></div>
+<div id="gfhost" aria-hidden="true"><canvas id="bg"></canvas></div><div class="grain"></div>
 
 <div class="bar">Vyron Client sale – 20% off with code <b>VYRON2026</b> at checkout</div>
 <header id="hd"><div class="wrap"><nav>
@@ -161,42 +161,6 @@
   <small>Vyron Client is a community project and is not affiliated with any game developer or publisher.</small>
 </div></footer>
 
-<div class="buym" id="buym" aria-hidden="true">
-  <div class="buyc k" role="dialog" aria-modal="true" aria-labelledby="buyt">
-    <button class="buyx" id="buyx" aria-label="Close">&times;</button>
-    <div class="kgrid">
-      <div class="ksum">
-        <div class="kbrand"><img src="assets/logo.png" alt="" width="30" height="30"><b>vyronclient.com</b></div>
-        <small class="kl">SUMMARY</small>
-        <div class="kitem">
-          <img src="assets/logo.png" alt="" width="44" height="44"><div class="kitxt"><b id="coItemName">Vyron Client | Lifetime</b><small>$7.99 × <span id="kQN">1</span> · lifetime access</small></div>
-          <div class="kqty"><button type="button" id="kQm" aria-label="Less">−</button><b id="kQ">1</b><button type="button" id="kQp" aria-label="More">+</button></div>
-          <span class="kip" id="kItemTotal">$7.99</span>
-        </div>
-        <div class="kdrow"><span>Discount Code</span><button class="kcp" id="coHave" type="button">Add coupon</button></div>
-        <div class="kdci" id="coDc"><input id="coCode" type="text" placeholder="Enter code" autocomplete="off"><button class="coapply" id="coApply" type="button">Apply</button></div>
-        <p class="codemsg" id="coMsg" hidden></p>
-        <div class="klines">
-          <div><span>Subtotal</span><span id="kSub">$7.99</span></div>
-          <div class="codisr" id="coDisc"><span>Discount <b id="coCodeN"></b></span><span id="coDiscV"></span></div>
-          <div class="ktt"><span>Total</span><b id="coTT">$7.99</b></div>
-        </div>
-        <div class="kfoot"><span>Powered by</span><img src="assets/logo.png" alt="" width="16" height="16"><b>VyronClient</b></div>
-      </div>
-      <div class="kmain">
-        <h3 id="buyt">Checkout</h3>
-        <div class="kdlv"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></span><div class="kdtxt"><small>Delivery information</small><input id="coMail" type="email" placeholder="you@example.com" autocomplete="email"></div></div>
-        <div class="kmethods" id="coMets"></div>
-        <div class="kpaybox" id="paylist"></div>
-        <p class="ksecure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>Secure, encrypted payment</p>
-        <p class="ksub">You will be redirected to complete your payment securely.</p>
-        <button class="kpay" id="coGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pay <span id="kPayAmt">$7.99</span></button>
-        <p class="kterms">You will be taken to a secure payment page to complete your purchase.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="buym" id="setm" aria-hidden="true">
   <div class="buyc setc" role="dialog" aria-modal="true" aria-labelledby="sett">
     <button class="buyx" id="setx" aria-label="Close">&times;</button>
@@ -209,17 +173,6 @@
   </div>
 </div>
 
-<div class="buym" id="thanks" aria-hidden="true">
-  <div class="buyc payc thanks" role="dialog" aria-modal="true" aria-labelledby="thankst">
-    <button class="buyx" id="thanksx" aria-label="Close">&times;</button>
-    <div class="paidcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
-    <h3 id="thankst">Thanks For Buying &lt;3</h3>
-    <p class="paysub">To get the client please head to the Discord and put this photo in the payment-proof channel to claim your roles.</p>
-    <a class="btn pri block" data-link="discord" href="#" target="_blank" rel="noopener">Join Discord</a>
-  </div>
-</div>
-
-<script src="https://cdn.sellix.io/static/js/embed.js" defer></script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 <script src="js/background.js"></script>
