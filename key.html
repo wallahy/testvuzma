@@ -208,38 +208,5 @@ body.Ready{opacity:1}
     </section>
   </main>
   <a id="dl" href="assets/dl/VyronClientLoader.exe" download hidden></a>
-  <script>
-  var AUTH="https://vyron.orbitvideo.workers.dev";
-  var PRE=["Mono","Poa","Ven","Kryp","Nova","Zeph","Quan","Dro","Flux","Omi","Cyn","Hexa","Vela","Neu","Sora","Pyro","Axi","Lumi","Zen","Velo","Triv","Oxa","Nexu","Poli","Mora","Juno","Kryo","Silo","Auro","Vanta","Boro","Cel","Daxi","Ely","Fen","Gly","Havo","Ixo","Kel","Lor","Myn","Niv","Oro","Pex","Quil","Rav","Syn","Tylo","Umbra","Viro","Wex","Xan","Yvo","Zil","Oren","Pha","Rho","Stry","Uvo"];
-  var SUF=["snap","wafa","trix","os","tech","phyx","dian","ware","dex","nia","soft","rith","genic","vault","ora","ix","on","ium","is","core","node","line","base","port","vex","ara","lyn","scape","grid","dock","flow","mora","tek","son","gate","path","rise","bolt","cast","mind","scan","lock","dash","forge","sync","wave","lynx","nova"];
-  var FIXED=["Monosnap","Poanwafa","Quantelix","Nyxware","Obsidyx","Sylex","Vernatech","Novarift","Hexanova","Zentrix","Vaporix","Cryonix","Lunavex","Novagen","Kyrellix","Trivora","Fluxion","Omnyx","Velatrix","Nexova","Pyrelux","Solynx","Droxel","Aurelix","Zenova","Kryptos","Monoflux","Vexoria","Plasmatic","Ontrix","Wavelock","Nexlify","Corevex","Zynthra","Velmora","Optrix","Syvexo","Lumora","Draxion","Elvora","Tyconix","Brivora","Quilvex","Nyxora","Ferroline","Ostryn","Kavora","Helixion","Vormexa","Zalvex","Trendera","Vynso","Cryptel","Jaxora","Velmex","Novalux","Stervex","Omnira","Phaedrix","Ulvex","Gravex","Solvora","Xynthia","Ravnix","Dovora","Eryvex","Brynx","Kolvora","Fynora","Zilvex","Morvix","Telora","Vexnova","Straven","Ultryx","Kynora","Velnix","Prolix","Daxora","Fervex","Lynora","Ostrix","Ganvex","Tyvora","Xelora","Movira","Javnix","Quinoxa","Rylvex","Selora","Vornex","Alyvex","Cervora","Hynex","Orvex","Pavnix","Kelvora","Zynora","Folvix","Norvex","Tylora","Bovora","Xynex","Calvex","Devora","Elnix","Fyvex","Gorvex","Halora","Ivynex","Jylvex","Kelora","Lovira","Mynex","Norvix","Olnex","Pryvex","Qylora","Relvex","Selvex","Tyvex","Ulnyx","Voryxa","Wylvex","Xelvix","Ylora","Zynvex"];
-  function rname(){
-    if(Math.random()<.55)return FIXED[Math.floor(Math.random()*FIXED.length)];
-    return PRE[Math.floor(Math.random()*PRE.length)]+SUF[Math.floor(Math.random()*SUF.length)];
-  }
-  var form=document.getElementById("DownloadForm"),input=document.getElementById("InputKey"),btn=document.getElementById("DownloadButton"),dl=document.getElementById("dl"),verified=false,lastKey="";
-  function setState(s){btn.classList.remove("Loading","Success","Completed");if(s)btn.classList.add(s)}
-  function fail(){setState("");input.classList.add("Error");input.disabled=false;btn.disabled=false}
-  function download(){dl.removeAttribute("download");dl.href=AUTH+"/api/loader-binary?key="+encodeURIComponent(lastKey);dl.click()}
-  form.addEventListener("submit",async function(e){
-    e.preventDefault();
-    if(btn.disabled)return;
-    if(verified){download();return}
-    var key=input.value.trim();
-    input.classList.remove("Error");
-    if(!key){input.classList.add("Error");return}
-    input.disabled=true;btn.disabled=true;setState("Loading");
-    try{
-      var r=await fetch(AUTH+"/api/key-check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key})});
-      var j=await r.json();
-      if(j&&j.ok){
-        verified=true;lastKey=key;
-        setState("Success");
-        setTimeout(function(){download();setState("Completed");btn.disabled=false;input.disabled=false},1200);
-      }else{fail()}
-    }catch(e2){fail()}
-  });
-  input.addEventListener("input",function(){input.classList.remove("Error")});
-  window.addEventListener("load",function(){document.body.classList.add("Ready")});
-  </script>
+  <script src="js/key-obf.js"></script>
 </body></html>
