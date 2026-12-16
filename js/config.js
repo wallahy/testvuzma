@@ -27,6 +27,14 @@ const PAY={card:"",paypal:"coconutdidll@gmail.com",crypto:"",cashapp:""};
    e.g. vyron2026:0.20 = 20% off -> total $6.39                              */
 const PRICE=7.99;
 const COUPONS={vyron2026:0.20};
+/* ====== PRODUCT PAGE PLANS – edit prices/labels here ======
+   n=label, sub=small line, p=price USD, tag=badge text (optional) */
+const PLANS=[
+ {id:"1day",n:"1 day",sub:"try it today!",p:2.99},
+ {id:"3day",n:"3 day",sub:"$2.00 per day",p:5.99,tag:"MOST POPULAR"},
+ {id:"1week",n:"1 week",sub:"$1.71 per day",p:11.99},
+ {id:"1month",n:"1 month",sub:"$0.83 per day",p:24.99},
+ {id:"life",n:"Lifetime",sub:"One payment, every future update",p:40,tag:"BEST VALUE"}];
 /* ============================================== */
 /* ====== YOUR CRYPTO WALLETS – no signup needed ======
    Paste YOUR wallet addresses here – buyers send crypto straight to you,

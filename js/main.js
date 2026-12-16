@@ -1,7 +1,7 @@
 document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u&&u!=="#")a.href=u;});
 
 /* product cards -> dedicated checkout page */
-document.querySelectorAll("[data-prod]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();location.href="checkout.html?i="+encodeURIComponent(a.dataset.prod)}));
+document.querySelectorAll("[data-prod]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();location.href="product.html?prod="+encodeURIComponent(a.dataset.prod)}));
 
 /* discord login (OAuth2 implicit) */
 const DCBTN=document.getElementById("dcbtn"),DCCLIENT="1572232361125355601";
@@ -97,7 +97,7 @@ document.getElementById("cards").innerHTML=W.map((f,i)=>`<div class="card rv" st
 
 /* FAQ */
 const Q=[["What is Vyron Client?","Vyron is a large community server that makes clients for free and paid Steam games. Everything is available in one place, with updates posted on Discord."],
-["Which games are supported?","Rob Run Internal and Bloodstrike Internal are live now, plus our HWID Spoofer. New games are added regularly – join the Discord to see what is coming next."],
+["Which games are supported?","Rob Run Internal and Bloodstrike External are live now, plus our HWID Spoofer. New games are added regularly – join the Discord to see what is coming next."],
 ["How do I buy a product?","Hit Buy now on any product card. Pick your payment method, send the payment, then post your screenshot in the payment-proof channel on Discord to get your roles and download."],
 ["How do I get a paid client?","Press Buy now on a product card. Complete checkout, then claim your roles on Discord – support will hand over your download right away."],
 ["Where do I get help and updates?","Join the Discord. Support, announcements and new releases are posted there first."],

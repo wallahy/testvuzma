@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product – Vyron Client</title>
+<meta name="description" content="Vyron Client product – pick your plan, instant delivery.">
+<meta name="theme-color" content="#0e0e14">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="bar">Vyron Client sale – 20% off with code <b>VYRON2026</b> at checkout</div>
+<header id="hd"><div class="wrap"><nav>
+  <a class="brand" href="index.html#home"><img src="assets/logo.png" alt="Vyron logo" width="34" height="34">VyronClient</a>
+  <div class="links main" id="menu"><a href="index.html#home">Home</a><a href="index.html#products">Products</a><a href="index.html#showcase">Showcase</a><a href="index.html#reviews">Reviews</a><a href="index.html#faq">FAQ</a><a href="guide.html">Guide</a><a href="support.html">Support</a></div>
+  <div class="sp"></div>
+  <div class="nav-r"><a class="pill" data-link="discord" href="#" target="_blank" rel="noopener">Join Discord</a><button class="burger" id="bg-btn" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+</nav></div></header>
+
+<main>
+<section class="pdhero"><div class="wrap pdhero-grid">
+  <div class="pdleft">
+    <span class="pill2"><i></i>Undetected</span>
+    <h1 class="pdtitle" id="pdTitle">VYRON CLIENT</h1>
+
+    <a class="pdwatch" href="index.html#showcase"><span class="pdplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch gameplay</a>
+
+    <div class="pdplans" id="pdPlans"></div>
+
+    <div class="pdactions">
+      <button class="pdbuy" id="pdBuy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg>Purchase now</button>
+      <button class="pdcart" id="pdCart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.6 11.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.1"/></svg>Add to cart</button>
+      <span class="pdqty"><button type="button" id="pdQm" aria-label="Less">−</button><b id="pdQ">1</b><button type="button" id="pdQp" aria-label="More">+</button></span>
+    </div>
+  </div>
+
+  <div class="pdart" id="pdArt" aria-hidden="true"></div>
+</div></section>
+
+<section class="pdshots-sec"><div class="wrap">
+  <div class="pdshots-wrap">
+    <button class="pdarr l" id="pdPrev" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="pdshots" id="pdShots">
+      <div class="pdshot"></div><div class="pdshot"></div><div class="pdshot"></div><div class="pdshot"></div><div class="pdshot"></div>
+    </div>
+    <button class="pdarr r" id="pdNext" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div></section>
+
+<section class="sec pdtech"><div class="wrap">
+  <h2 class="pdh2">Technical Details</h2>
+  <p class="pdh2sub">A quick look at compatibility, setup, and requirements.</p>
+  <div class="grid pdgrid">
+    <div class="card"><span class="ticon"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Supported Systems</h3><p>Windows 10/11 and Intel/AMD</p></div>
+    <div class="card"><span class="ticon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>No Special Requirements</h3><p>No USB, BIOS or Windows features required</p></div>
+    <div class="card"><span class="ticon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Streamproof</h3><p>Cheat hidden from game capture</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="index.html#home"><img src="assets/logo.png" alt="" width="28" height="28" style="width:28px;height:28px">VyronClient</a>
+  <div class="links"><a href="index.html#products">Products</a><a data-link="discord" href="#" target="_blank" rel="noopener">Discord</a><a href="index.html#faq">FAQ</a><a href="guide.html">Guide</a><a href="support.html">Support</a></div>
+  <span>© <span id="yr"></span> Vyron Client</span>
+  <small>Vyron Client is a community project and is not affiliated with any game developer or publisher.</small>
+</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

@@ -1,9 +1,12 @@
 document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u&&u!=="#")a.href=u;});
 
 /* product picked on the store page -> ?i=Product Name */
-const ITEM_THUMB={"Rob Run Internal":"assets/products/robrun.jpg","Bloodstrike Internal":"assets/products/bloodstrike.jpg","HWID Spoofer":"assets/products/spoofer.jpg"};
-const item=new URLSearchParams(location.search).get("i")||"Vyron Client";
-document.getElementById("coItemName").textContent=item+(item.includes("|")?"":" | Lifetime");
+const ITEM_THUMB={"Rob Run Internal":"assets/products/robrun.jpg","Bloodstrike External":"assets/products/bloodstrike.jpg","HWID Spoofer":"assets/products/spoofer.jpg"};
+const qs=new URLSearchParams(location.search);
+const item=qs.get("i")||"Vyron Client";
+const plan=qs.get("plan")||"";
+const unitName=item+(item.includes("|")?"":" | "+(plan||"Lifetime"));
+document.getElementById("coItemName").textContent=unitName;
 const th=ITEM_THUMB[item];if(th)document.getElementById("koThumb").src=th;
 
 /* crypto wallets – [key, name, ticker, glyph|img, tag] */
@@ -14,10 +17,10 @@ const wRows=CW.filter(c=>CWLT[c[0]]);
 const coinStack=wRows.map(c=>c[3].includes("/")?`<img class="coinic coinimg mini" src="${c[3]}" alt="">`:`<span class="coinic mini">${c[3]}</span>`).join("");
 
 /* price + coupons + buyer protection */
-const BASE=(typeof PRICE!=="undefined")?PRICE:7.99;
+const BASE=parseFloat(qs.get("p"))||((typeof PRICE!=="undefined")?PRICE:7.99);
 const CPS=(typeof COUPONS!=="undefined")?COUPONS:{};
 const BPP_RATE=0.137;
-let qty=1,applied=0,bppOn=true;
+let qty=Math.min(9,Math.max(1,parseInt(qs.get("q"))||1)),applied=0,bppOn=true;
 const sub=()=>+(BASE*qty).toFixed(2);
 const bpp=()=>bppOn?+(sub()*BPP_RATE).toFixed(2):0;
 const amt=()=>+(sub()*(1-applied)+bpp()).toFixed(2);
@@ -46,6 +49,7 @@ const coMail=document.getElementById("coMail");
 const upd=()=>{
  document.getElementById("kQ").textContent=qty;
  document.getElementById("kQN").textContent=qty;
+ const s=document.getElementById("koItSub");if(s)s.innerHTML="$"+BASE.toFixed(2)+' × <span id="kQN">'+qty+"</span> · "+(plan?plan+" access":"lifetime access");
  document.getElementById("kSub").textContent=fmt(sub());
  document.getElementById("kBppV").textContent=bppOn?"+"+fmt(bpp()):"–";
  document.getElementById("koTotal").textContent=amt().toFixed(2);
