@@ -28,6 +28,7 @@ nav{display:flex;align-items:center;gap:36px;height:76px}
 .links a{position:relative;padding:4px 0;transition:color .25s}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--p2);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .links a:hover{color:#fff}.links a:hover::after{transform:scaleX(1)}
+.links a.act{color:#fff}.links a.act::after{transform:scaleX(1)}
 .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:600;font-size:14px;padding:11px 22px;border-radius:999px;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
 .pill:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(138,92,246,.45)}
