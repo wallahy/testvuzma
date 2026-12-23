@@ -1,5 +1,5 @@
 /* ====== EDIT YOUR LINKS HERE ====== */
-const LINKS={download:"#versions",paid:"#versions",discord:"https://discord.gg/meownet"};
+const LINKS={download:"#versions",paid:"#versions",discord:"https://discord.gg/vyronclient"};
 /* ================================== */
 /* ====== SELLIX – real on-site checkout ======
    sellix.io -> your shop -> Developers -> Embed Products -> Generate Code
